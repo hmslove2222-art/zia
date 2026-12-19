@@ -218,7 +218,33 @@ $('aShare').onclick=async()=>{
   if(navigator.share){try{await navigator.share({title:OFFICE.name,text,url});return}catch(e){if(e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(text+' '+url);toast('주소를 복사했어요. 카톡에 붙여 넣으세요')}catch(e){toast('주소: '+url)}
 };
+<div class="links">
 
+<a class="lk" href="https://blog.naver.com/hongzia7"
+target="_blank" rel="noopener">
+<span class="ic">N</span>
+<span><b>네이버 블로그</b>
+<small>부동산 소식과 매물 정보</small></span>
+<span class="go">›</span>
+</a>
+
+<a class="lk" href="https://www.youtube.com/@hongzia7"
+target="_blank" rel="noopener">
+<span class="ic">▶</span>
+<span><b>유튜브 채널</b>
+<small>홍지아의 부동산 이야기</small></span>
+<span class="go">›</span>
+</a>
+
+<a class="lk" href="https://fin.land.naver.com/realtors/WvLd4jx5BH"
+target="_blank" rel="noopener">
+<span class="ic">🏠</span>
+<span><b>네이버부동산</b>
+<small>매물 정보 및 중개사무소</small></span>
+<span class="go">›</span>
+</a>
+
+</div>
 // 오늘의 시세
 const ago=iso=>{const m=(Date.now()-Date.parse(iso))/6e4;if(m<60)return Math.max(1,Math.round(m))+'분 전';if(m<1440)return Math.round(m/60)+'시간 전';return Math.round(m/1440)+'일 전'};
 fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
